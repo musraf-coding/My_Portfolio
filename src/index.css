@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-paper transition-colors duration-300;
+}
+
+body.light {
+  @apply bg-ink-light text-ink;
+}
+
+::selection {
+  background: rgba(19, 185, 253, 0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(19, 185, 253, 0.35);
+  border-radius: 8px;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-flutter-sky flex items-center gap-3;
+  }
+  .eyebrow::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] border border-border dark:border-border backdrop-blur-xl rounded-3xl;
+  }
+
+  .section-shell {
+    @apply max-w-6xl mx-auto px-6 md:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full bg-flutter-gradient text-white font-semibold text-sm shadow-glass hover:brightness-110 active:scale-95 transition;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-paper font-semibold text-sm hover:border-flutter-sky hover:text-flutter-sky transition;
+  }
+
+  .chip {
+    @apply font-mono text-xs px-3 py-1.5 rounded-lg border border-border bg-white/[0.03] text-ash;
+  }
+
+  /* Reduced motion respect */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
